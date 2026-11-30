@@ -1,1416 +1,296 @@
-</html>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tunnel Calculation Pro</title>
-
 <style>
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f3f6fa;
-    color: #263445;
-}
-
-header {
-    background: #12304a;
-    color: white;
-    padding: 28px 20px;
-    text-align: center;
-}
-
-header h1 { margin: 0; font-size: 32px; }
-header p { color: #d5e3ef; margin-top: 12px; }
-
-nav {
-    background: #1d4968;
-    padding: 14px;
-    text-align: center;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 0 14px;
-    font-size: 15px;
-}
-
-main {
-    max-width: 1100px;
-    margin: 35px auto;
-    padding: 0 20px;
-}
-
-.welcome {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.welcome h2 { color: #12304a; }
-
-.modules {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-}
-
-.module, .calculator, .result-card {
-    background: white;
-    padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-}
-
-.module h3 { color: #17618a; }
-.module p { line-height: 1.6; }
-
-.status {
-    display: inline-block;
-    background: #e7f2ea;
-    color: #28643b;
-    padding: 6px 10px;
-    border-radius: 5px;
-    font-size: 12px;
-}
-
-#peck {
-    margin-top: 40px;
-    scroll-margin-top: 20px;
-}
-
-.section-title {
-    color: #12304a;
-    margin-bottom: 8px;
-}
-
-.intro {
-    line-height: 1.6;
-    color: #526477;
-}
-
-.input-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 18px;
-    margin-top: 22px;
-}
-
-label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 8px;
-    font-size: 14px;
-}
-
-input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #cbd5df;
-    border-radius: 6px;
-    font-size: 16px;
-}
-
-input:focus {
-    outline: 2px solid #74a9ca;
-    border-color: #17618a;
-}
-
-.unit {
-    display: block;
-    color: #718096;
-    font-size: 12px;
-    margin-top: 5px;
-}
-
-.buttons {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 25px;
-}
-
-button {
-    border: none;
-    padding: 12px 22px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 15px;
-    font-weight: bold;
-}
-
-.calculate {
-    background: #17618a;
-    color: white;
-}
-
-.reset {
-    background: #e7edf3;
-    color: #263445;
-}
-
-button:hover { opacity: 0.88; }
-
-#error {
-    display: none;
-    color: #a12626;
-    background: #fff0f0;
-    padding: 12px;
-    border-radius: 6px;
-    margin-top: 15px;
-}
-
-.results {
-    display: none;
-    margin-top: 30px;
-}
-
-.result-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 15px;
-    margin: 20px 0;
-}
-
-.result-card {
-    padding: 18px;
-    border-left: 4px solid #17618a;
-}
-
-.result-card p {
-    margin: 0 0 10px;
-    color: #617386;
-    font-size: 13px;
-}
-
-.result-card strong {
-    font-size: 23px;
-    color: #12304a;
-}
-
-.chart-card {
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    margin-top: 20px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-}
-
-.chart-wrap {
-    width: 100%;
-    overflow: hidden;
-}
-
-#settlementChart {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-    background: white;
-}
-
-th, td {
-    padding: 11px;
-    border-bottom: 1px solid #e1e7ed;
-    text-align: center;
-}
-
-th {
-    background: #eaf1f6;
-    color: #12304a;
-}
-
-.table-wrap { overflow-x: auto; }
-
-.note {
-    background: #f0f5f9;
-    padding: 15px;
-    border-radius: 7px;
-    line-height: 1.6;
-    margin-top: 20px;
-    font-size: 14px;
-}
-
-footer {
-    margin-top: 50px;
-    padding: 22px;
-    text-align: center;
-    background: #12304a;
-    color: white;
-}
-
-@media(max-width:600px) {
-    header h1 { font-size: 25px; }
-    nav a { display: inline-block; margin: 5px 8px; }
-    main { padding: 0 12px; }
-    .module, .calculator { padding: 18px; }
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#263445}
+header{background:#12304a;color:#fff;padding:28px 20px;text-align:center}
+header h1{margin:0;font-size:32px}header p{color:#d5e3ef;margin-top:12px}
+nav{background:#1d4968;padding:14px;text-align:center;position:sticky;top:0;z-index:5}
+nav a{color:#fff;text-decoration:none;margin:0 12px;font-size:14px}
+main{max-width:1150px;margin:32px auto;padding:0 18px}
+.welcome{text-align:center;margin-bottom:32px}.welcome h2,.section-title{color:#12304a}
+.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.module,.calculator,.chart-card,.result-card{background:#fff;padding:22px;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,.07)}
+.module h3{color:#17618a}.module p,.intro{line-height:1.6;color:#526477}
+.status{display:inline-block;background:#e7f2ea;color:#28643b;padding:6px 10px;border-radius:5px;font-size:12px}
+section.anchor{margin-top:38px;scroll-margin-top:70px}
+.input-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:20px}
+label{display:block;font-weight:bold;margin-bottom:7px;font-size:14px}
+input,select{width:100%;padding:11px;border:1px solid #cbd5df;border-radius:6px;font-size:15px;background:#fff}
+input:focus,select:focus{outline:2px solid #74a9ca;border-color:#17618a}
+.unit{display:block;color:#718096;font-size:12px;margin-top:5px}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+button{border:0;padding:11px 20px;border-radius:6px;cursor:pointer;font-size:14px;font-weight:bold}
+.calculate{background:#17618a;color:#fff}.reset{background:#e7edf3;color:#263445}button:hover{opacity:.88}
+.error{display:none;color:#a12626;background:#fff0f0;padding:12px;border-radius:6px;margin-top:14px}
+.results{display:none;margin-top:24px}.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:18px 0}
+.result-card{padding:16px;border-left:4px solid #17618a}.result-card p{margin:0 0 8px;color:#617386;font-size:13px}.result-card strong{font-size:22px;color:#12304a}
+.chart-card{margin-top:18px}.chart-wrap{width:100%;overflow-x:auto}svg.chart{display:block;width:100%;height:auto;min-width:560px}
+.note{background:#f0f5f9;padding:15px;border-radius:7px;line-height:1.6;margin-top:18px;font-size:14px}
+footer{margin-top:48px;padding:22px;text-align:center;background:#12304a;color:#fff}
+.study{margin-top:24px;padding-top:18px;border-top:1px solid #e1e7ed}
+.study h3{color:#17618a}.study-description{color:#526477;line-height:1.55}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;font-size:13px;color:#526477}
+.legend span{display:inline-flex;align-items:center;gap:5px}.swatch{width:18px;height:3px;display:inline-block}
+.small-note{font-size:12px;color:#718096;line-height:1.5}
+@media(max-width:650px){header h1{font-size:25px}nav a{display:inline-block;margin:5px 7px}main{padding:0 12px}.module,.calculator{padding:17px}}
 </style>
 </head>
-
 <body>
-
 <header>
-    <h1>Tunnel Calculation Pro</h1>
-    <p>Scientific Platform for Tunnel-Induced Ground Displacement Prediction and Analysis</p>
+<h1>Tunnel Calculation Pro</h1>
+<p>Scientific Platform for Tunnel-Induced Ground Displacement Prediction and Analysis</p>
 </header>
-
 <nav>
-    <a href="#home">Home</a>
-    <a href="#modules">Calculation Modules</a>
-    <a href="#peck">Peck Calculator</a>
-    <a href="#horizontal">Horizontal Displacement</a>
-    <a href="#about">About</a>
+<a href="#home">Home</a><a href="#modules">Calculation Modules</a><a href="#peck">Vertical Settlement</a><a href="#horizontal">Horizontal Displacement</a><a href="#parametric">Parametric Studies</a><a href="#about">About</a>
 </nav>
-
 <main id="home">
-
 <section class="welcome">
-    <h2>Welcome to Tunnel Calculation Pro</h2>
-    <p>
-        A scientific platform dedicated to tunnel engineering,
-        ground displacement prediction and numerical analysis.
-    </p>
+<h2>Welcome to Tunnel Calculation Pro</h2>
+<p>A scientific platform dedicated to tunnel engineering, ground displacement prediction and analytical assessment.</p>
 </section>
-
 <section id="modules" class="modules">
-
-    <div class="module">
-        <h3>1. Vertical Settlement</h3>
-        <p>
-            Prediction of surface settlement induced by tunnel excavation
-            using empirical and analytical methods.
-        </p>
-        <span class="status">Peck calculator available</span>
-        <p><a href="#peck">Open calculation module →</a></p>
-    </div>
-
-    <div class="module">
-        <h3>2. Horizontal Displacement</h3>
-        <p>
-            Analysis of horizontal ground movements associated
-            with underground excavation.
-        </p>
-        <span class="status">Calculator available</span>
-        <p><a href="#horizontal">Open calculation module →</a></p>
-    </div>
-
-    <div class="module">
-        <h3>3. Parametric Studies</h3>
-        <p>
-            Investigation of the influence of tunnel diameter,
-            depth, ground properties and volume loss.
-        </p>
-        <span class="status">Development planned</span>
-    </div>
-
-    <div class="module">
-        <h3>4. Numerical Comparison</h3>
-        <p>
-            Comparison of analytical predictions with results
-            obtained from numerical models and field measurements.
-        </p>
-        <span class="status">Development planned</span>
-    </div>
-
+<div class="module"><h3>1. Vertical Settlement</h3><p>Prediction of the transverse surface settlement trough using the Gaussian formulation associated with Peck.</p><span class="status">Calculator available</span><p><a href="#peck">Open module →</a></p></div>
+<div class="module"><h3>2. Horizontal Displacement</h3><p>Estimation of transverse horizontal ground movement using the relationship of O’Reilly and New.</p><span class="status">Calculator available</span><p><a href="#horizontal">Open module →</a></p></div>
+<div class="module"><h3>3. Parametric Studies</h3><p>Investigation of the influence of tunnel diameter, axis depth, volume loss and ground coefficient.</p><span class="status">Interactive studies</span><p><a href="#parametric">Open module →</a></p></div>
+<div class="module"><h3>4. Analytical and Numerical Comparison</h3><p>Planned comparison of analytical predictions with results exported from numerical models.</p><span class="status">Next development stage</span></div>
+<div class="module"><h3>5. Published Case-Study Validation</h3><p>Planned assessment against documented field measurements reported in published case studies.</p><span class="status">Next development stage</span></div>
 </section>
 
-<!-- VERTICAL SETTLEMENT - PECK 1969 -->
-
-<section id="peck">
-
+<section id="peck" class="anchor">
 <div class="calculator">
-
-    <h2 class="section-title">Vertical Settlement – Peck (1969)</h2>
-
-    <p class="intro">
-        Estimation of the transverse surface settlement trough
-        induced by tunnel excavation using a Gaussian distribution.
-        Downward settlement is represented by negative values.
-    </p>
-
-    <h3>Input Parameters</h3>
-
-    <div class="input-grid">
-
-        <div>
-            <label for="diameter">Tunnel diameter (D)</label>
-            <input type="number" id="diameter" value="5" min="0.001" step="any">
-            <span class="unit">Unit: metres (m)</span>
-        </div>
-
-        <div>
-            <label for="depth">Axis depth (z₀)</label>
-            <input type="number" id="depth" value="10" min="0.001" step="any">
-            <span class="unit">Unit: metres (m)</span>
-        </div>
-
-        <div>
-            <label for="volumeLoss">Volume loss (VL)</label>
-            <input type="number" id="volumeLoss" value="1" min="0" max="99.999" step="any">
-            <span class="unit">Unit: percentage (%)</span>
-        </div>
-
-        <div>
-            <label for="coefficient">Ground coefficient (K)</label>
-            <input type="number" id="coefficient" value="0.5" min="0.001" step="any">
-            <span class="unit">Dimensionless – manual input</span>
-        </div>
-
-        <div>
-            <label for="distance">Distance from tunnel axis (x)</label>
-            <input type="number" id="distance" value="0" step="any">
-            <span class="unit">Unit: metres (m)</span>
-        </div>
-
-    </div>
-
-    <div class="buttons">
-        <button class="calculate" onclick="calculatePeck()">
-            Calculate
-        </button>
-
-        <button class="reset" onclick="resetPeck()">
-            Reset
-        </button>
-    </div>
-
-    <div id="error" role="alert"></div>
-
+<h2 class="section-title">Module 1 – Vertical Settlement: Peck (1969)</h2>
+<p class="intro">Estimation of the transverse surface settlement trough using a symmetric Gaussian distribution. Downward settlement is represented by negative values.</p>
+<h3>Input parameters</h3>
+<div class="input-grid">
+<div><label for="diameter">Tunnel diameter (D)</label><input id="diameter" type="number" value="5" min="0.001" step="any"><span class="unit">m</span></div>
+<div><label for="depth">Axis depth (H)</label><input id="depth" type="number" value="10" min="0.001" step="any"><span class="unit">m – from ground surface to tunnel axis</span></div>
+<div><label for="volumeLoss">Volume loss (V<sub>L</sub>)</label><input id="volumeLoss" type="number" value="1" min="0" max="99.999" step="any"><span class="unit">%</span></div>
+<div><label for="coefficient">Ground coefficient (K)</label><input id="coefficient" type="number" value="0.5" min="0.001" step="any"><span class="unit">Dimensionless – user-defined</span></div>
+<div><label for="distance">Transverse distance (x)</label><input id="distance" type="number" value="0" step="any"><span class="unit">m – negative left, positive right</span></div>
 </div>
-
+<div class="buttons"><button class="calculate" onclick="calculatePeck()">Calculate</button><button class="reset" onclick="resetPeck()">Reset</button></div>
+<div id="error" class="error" role="alert"></div>
+</div>
 <div class="results" id="results">
-
-    <h2 class="section-title">Calculation Results</h2>
-
-    <div class="result-grid">
-
-        <div class="result-card">
-            <p>Settlement trough width (i)</p>
-            <strong id="outI">–</strong>
-            <span class="unit">m</span>
-        </div>
-
-        <div class="result-card">
-            <p>Volume of settlement per unit length (Vs)</p>
-            <strong id="outVs">–</strong>
-            <span class="unit">m²</span>
-        </div>
-
-        <div class="result-card">
-            <p>Maximum vertical displacement (Sv,max)</p>
-            <strong id="outMax">–</strong>
-            <span class="unit">mm</span>
-        </div>
-
-        <div class="result-card">
-            <p>Displacement at selected distance</p>
-            <strong id="outPoint">–</strong>
-            <span class="unit">mm</span>
-        </div>
-
-    </div>
-
-    <div class="chart-card">
-
-        <h3>Transverse Settlement Trough</h3>
-
-        <p class="intro">
-            Negative vertical displacement is plotted downward.
-            The horizontal line at zero represents the original ground level.
-        </p>
-
-        <div class="chart-wrap">
-            <svg id="settlementChart"
-                 viewBox="0 0 760 390"
-                 role="img"
-                 aria-label="Gaussian surface settlement profile with negative downward displacement">
-            </svg>
-        </div>
-
-    </div>
-
-    <div class="chart-card">
-
-        <h3>Settlement Values at Different Distances</h3>
-
-        <div class="table-wrap">
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Distance x (m)</th>
-                        <th>Vertical displacement Sv (mm)</th>
-                    </tr>
-                </thead>
-
-                <tbody id="resultTable"></tbody>
-            </table>
-
-        </div>
-
-    </div>
-
-   
-<div class="note">
-
-    <h3>1. Calculation assumptions</h3>
-
-    <p>
-        The Peck (1969) method describes the transverse surface
-        settlement profile induced by tunnel excavation using
-        a symmetric Gaussian distribution centred on the tunnel axis.
-    </p>
-
-    <p>
-        The calculation is based on a homogeneous ground approximation
-        and a greenfield condition, meaning that the influence of
-        buildings, foundations and underground utilities is not
-        explicitly considered.
-    </p>
-
-    <p>
-        The settlement volume per unit tunnel length is assumed to
-        correspond to the product of the volume loss ratio and the
-        excavated tunnel cross-sectional area. The trough-width
-        parameter is defined by i = K × z₀, where K is entered
-        manually according to the considered ground conditions.
-    </p>
-
-    <h3>2. Calculation model</h3>
-
-    <p>
-        The calculation follows the successive relationships below:
-    </p>
-
-    <p><strong>Excavated tunnel area:</strong></p>
-    <p>A = πD² / 4</p>
-
-    <p><strong>Settlement volume per unit tunnel length:</strong></p>
-    <p>V<sub>s</sub> = (V<sub>L</sub> / 100) × A</p>
-
-    <p>
-        Since the calculation is performed per unit tunnel length,
-        V<sub>s</sub> is expressed in m².
-    </p>
-
-    <p><strong>Settlement trough-width parameter:</strong></p>
-    <p>i = K × z₀</p>
-
-    <p><strong>Maximum settlement magnitude:</strong></p>
-    <p>S<sub>max</sub> = V<sub>s</sub> / (√(2π) × i)</p>
-
-    <p><strong>Vertical settlement at a transverse distance x:</strong></p>
-    <p>
-        S<sub>v</sub>(x) =
-        −S<sub>max</sub> × exp[−x² / (2i²)]
-    </p>
-
-    <h3>3. Sign convention</h3>
-
-    <p>
-        Downward vertical displacement is considered negative,
-        whereas upward displacement is positive. Consequently,
-        the calculated vertical settlement S<sub>v</sub>(x)
-        is negative. In contrast, S<sub>max</sub> and
-        V<sub>s</sub> represent positive magnitudes.
-    </p>
-
-    <p>
-        The maximum settlement magnitude occurs directly above
-        the tunnel axis (x = 0). It progressively decreases
-        with increasing transverse distance from the axis.
-    </p>
-
-    <h3>4. Interpretation of results</h3>
-
-    <p>
-        The parameter i characterises the width of the settlement
-        trough. A larger value of i produces a wider and, for a
-        fixed settlement volume, generally shallower trough.
-    </p>
-
-    <p>
-        S<sub>max</sub> represents the maximum settlement magnitude,
-        while S<sub>v</sub>(x) gives the signed vertical displacement
-        at the selected transverse position. The graph and results
-        table illustrate the spatial distribution of settlement
-        above the tunnel.
-    </p>
-
-    <h3>5. Scope and limitations</h3>
-
-    <p>
-        This analytical approach provides an approximate estimate
-        of the transverse ground settlement profile under
-        greenfield conditions. It is particularly useful for
-        preliminary assessments and parametric studies.
-    </p>
-
-    <p>
-        The simplified model does not explicitly account for
-        complex soil layering, groundwater effects, construction
-        sequence, three-dimensional effects or soil–structure
-        interaction. The results should therefore be interpreted
-        as estimates and, where possible, compared with
-        site-specific measurements or calibrated numerical analyses.
-    </p>
-
+<h2 class="section-title">Calculation results</h2>
+<div class="result-grid">
+<div class="result-card"><p>Trough-width parameter (i)</p><strong id="outI">–</strong><span class="unit">m</span></div>
+<div class="result-card"><p>Settlement volume per unit length (V<sub>s</sub>)</p><strong id="outVs">–</strong><span class="unit">m²</span></div>
+<div class="result-card"><p>Maximum signed settlement</p><strong id="outMax">–</strong><span class="unit">mm</span></div>
+<div class="result-card"><p>Settlement at selected x</p><strong id="outPoint">–</strong><span class="unit">mm</span></div>
 </div>
-
-
+<div class="chart-card"><h3>Transverse settlement trough</h3><div class="chart-wrap"><svg id="settlementChart" class="chart" viewBox="0 0 760 390" role="img" aria-label="Gaussian settlement trough"></svg></div></div>
+<div class="note"><h3>Calculation model and assumptions</h3>
+<p>Excavated area: A = πD²/4. Settlement volume per unit tunnel length: V<sub>s</sub> = (V<sub>L</sub>/100)A. Trough-width parameter: i = KH. Maximum settlement magnitude: S<sub>max</sub> = V<sub>s</sub>/(√(2π)i).</p>
+<p>Signed vertical settlement: Settlement(x) = −S<sub>max</sub> exp[−x²/(2i²)]. V<sub>s</sub> is expressed in m² because it represents a volume per unit tunnel length. S<sub>max</sub> is a positive magnitude; the plotted and reported settlement is negative downward.</p>
+<p>The model assumes a homogeneous ground approximation, a symmetric Gaussian trough and greenfield conditions. It does not explicitly represent stratigraphy, groundwater changes, construction sequence, three-dimensional effects or soil–structure interaction. Results are preliminary estimates and should be compared with site-specific measurements or suitably calibrated numerical analyses.</p></div>
 </div>
-
 </section>
 
-
-<!-- HORIZONTAL DISPLACEMENT - O'REILLY AND NEW (1982) -->
-
-<section id="horizontal" style="margin-top:40px; scroll-margin-top:20px;">
-
+<section id="horizontal" class="anchor">
 <div class="calculator">
-
-    <h2 class="section-title">Horizontal Ground Displacement – O'Reilly and New (1982)</h2>
-
-    <p class="intro">
-        Estimation of transverse horizontal ground displacement at the ground surface.
-        The method assumes that the resultant ground-displacement vectors are directed
-        towards the tunnel axis. The vertical settlement profile is described by a Gaussian distribution.
-    </p>
-
-    <h3>Input Parameters</h3>
-
-    <div class="input-grid">
-
-        <div>
-            <label for="horizontalDiameter">Tunnel diameter (D)</label>
-            <input type="number" id="horizontalDiameter" value="5" min="0.001" step="any">
-            <span class="unit">Unit: metres (m)</span>
-        </div>
-
-        <div>
-            <label for="horizontalDepth">Axis depth (z₀)</label>
-            <input type="number" id="horizontalDepth" value="10" min="0.001" step="any">
-            <span class="unit">Unit: metres (m)</span>
-        </div>
-
-        <div>
-            <label for="horizontalVolumeLoss">Volume loss (VL)</label>
-            <input type="number" id="horizontalVolumeLoss" value="1" min="0" max="99.999" step="any">
-            <span class="unit">Unit: percentage (%)</span>
-        </div>
-
-        <div>
-            <label for="horizontalCoefficient">Ground coefficient (K)</label>
-            <input type="number" id="horizontalCoefficient" value="0.5" min="0.001" step="any">
-            <span class="unit">Dimensionless – manual input</span>
-        </div>
-
-        <div>
-            <label for="horizontalDistance">Distance from tunnel axis (x)</label>
-            <input type="number" id="horizontalDistance" value="0" step="any">
-            <span class="unit">Unit: metres (m); negative on the left, positive on the right</span>
-        </div>
-
-    </div>
-
-    <div class="buttons">
-        <button class="calculate" onclick="calculateHorizontal()">
-            Calculate
-        </button>
-
-        <button class="reset" onclick="resetHorizontal()">
-            Reset
-        </button>
-    </div>
-
-    <div id="horizontalError" role="alert" style="display:none; color:#a12626; background:#fff0f0; padding:12px; border-radius:6px; margin-top:15px;"></div>
-
+<h2 class="section-title">Module 2 – Horizontal Ground Displacement: O’Reilly and New (1982)</h2>
+<p class="intro">Estimation of transverse horizontal ground displacement at the ground surface. The assumed displacement vectors are directed towards the tunnel axis.</p>
+<div class="input-grid">
+<div><label for="horizontalDiameter">Tunnel diameter (D)</label><input id="horizontalDiameter" type="number" value="5" min="0.001" step="any"><span class="unit">m</span></div>
+<div><label for="horizontalDepth">Axis depth (H)</label><input id="horizontalDepth" type="number" value="10" min="0.001" step="any"><span class="unit">m – from ground surface to tunnel axis</span></div>
+<div><label for="horizontalVolumeLoss">Volume loss (V<sub>L</sub>)</label><input id="horizontalVolumeLoss" type="number" value="1" min="0" max="99.999" step="any"><span class="unit">%</span></div>
+<div><label for="horizontalCoefficient">Ground coefficient (K)</label><input id="horizontalCoefficient" type="number" value="0.5" min="0.001" step="any"><span class="unit">Dimensionless – user-defined</span></div>
+<div><label for="horizontalDistance">Transverse distance (x)</label><input id="horizontalDistance" type="number" value="0" step="any"><span class="unit">m – negative left, positive right</span></div>
 </div>
-
+<div class="buttons"><button class="calculate" onclick="calculateHorizontal()">Calculate</button><button class="reset" onclick="resetHorizontal()">Reset</button></div>
+<div id="horizontalError" class="error" role="alert"></div>
+</div>
 <div class="results" id="horizontalResults">
-
-    <h2 class="section-title">Horizontal Displacement Results</h2>
-
-    <div class="result-grid">
-
-        <div class="result-card">
-            <p>Settlement trough width (i)</p>
-            <strong id="horizontalOutI">–</strong>
-            <span class="unit">m</span>
-        </div>
-
-        <div class="result-card">
-            <p>Maximum vertical settlement (Sv,max)</p>
-            <strong id="horizontalOutSmax">–</strong>
-            <span class="unit">mm</span>
-        </div>
-
-        <div class="result-card">
-            <p>Horizontal displacement at selected x</p>
-            <strong id="horizontalOutPoint">–</strong>
-            <span class="unit">mm</span>
-        </div>
-
-        <div class="result-card">
-            <p>Maximum horizontal displacement (absolute value)</p>
-            <strong id="horizontalOutMax">–</strong>
-            <span class="unit">mm</span>
-        </div>
-
-    </div>
-
-    <div class="chart-card">
-        <h3>Transverse Horizontal Displacement Profile</h3>
-        <p class="intro">
-            The displacement is directed towards the tunnel axis:
-            positive on the left side (x &lt; 0) and negative on the right side (x &gt; 0).
-            The displacement is zero at the tunnel axis.
-        </p>
-
-        <div class="chart-wrap">
-            <svg id="horizontalChart"
-                 viewBox="0 0 760 390"
-                 role="img"
-                 aria-label="Transverse horizontal ground displacement profile directed towards the tunnel axis">
-            </svg>
-        </div>
-    </div>
-
-    <div class="chart-card">
-        <h3>Horizontal Displacement Values at Different Distances</h3>
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Distance x (m)</th>
-                        <th>Horizontal displacement uₕ (mm)</th>
-                    </tr>
-                </thead>
-                <tbody id="horizontalResultTable"></tbody>
-            </table>
-        </div>
-    </div>
-
-    
-<div class="note">
-
-    <h3>1. Calculation assumptions</h3>
-
-    <p>
-        The horizontal ground displacement is estimated using
-        the relationship proposed by O'Reilly and New (1982).
-        This approach links the transverse horizontal displacement
-        at the ground surface to the corresponding vertical
-        settlement through a simplified radial displacement-vector
-        assumption.
-    </p>
-
-    <p>
-        The calculation uses the vertical settlement profile
-        obtained from the Gaussian model. It assumes a homogeneous
-        ground approximation and greenfield conditions, without
-        explicitly modelling buildings, foundations or underground
-        utilities.
-    </p>
-
-    <h3>2. Calculation model</h3>
-
-    <p>
-        The horizontal displacement is calculated as follows:
-    </p>
-
-    <p>
-        <strong>Horizontal displacement:</strong>
-    </p>
-
-    <p>
-        u<sub>h</sub>(x) = (x / z<sub>0</sub>) × S<sub>v</sub>(x)
-    </p>
-
-    <p>
-        The vertical settlement is described by the Gaussian
-        distribution:
-    </p>
-
-    <p>
-        S<sub>v</sub>(x) =
-        −S<sub>max</sub> × exp[−x² / (2i²)]
-    </p>
-
-    <p>
-        The trough-width parameter is:
-    </p>
-
-    <p>
-        i = K × z<sub>0</sub>
-    </p>
-
-    <p>
-        Where:
-    </p>
-
-    <ul>
-        <li>u<sub>h</sub>(x): horizontal ground displacement (m).</li>
-        <li>x: signed transverse distance from the tunnel axis (m).</li>
-        <li>z<sub>0</sub>: depth of the tunnel axis (m).</li>
-        <li>S<sub>v</sub>(x): signed vertical surface displacement (m).</li>
-        <li>S<sub>max</sub>: maximum settlement magnitude (m).</li>
-        <li>i: settlement trough-width parameter (m).</li>
-        <li>K: dimensionless trough-width coefficient.</li>
-    </ul>
-
-    <h3>3. Sign convention</h3>
-
-    <p>
-        The transverse coordinate x is defined as negative on the
-        left side of the tunnel axis and positive on the right side.
-        Downward vertical settlement is negative.
-    </p>
-
-    <p>
-        Consequently, the calculated horizontal displacement is
-        positive on the left side (x &lt; 0) and negative on the
-        right side (x &gt; 0). This sign convention indicates
-        horizontal movements directed towards the tunnel axis.
-    </p>
-
-    <p>
-        At the tunnel axis (x = 0), the horizontal displacement
-        is zero. For the Gaussian settlement profile, the maximum
-        absolute horizontal displacement occurs at x = −i and
-        x = +i, with opposite signs.
-    </p>
-
-    <h3>4. Interpretation of results</h3>
-
-    <p>
-        The horizontal displacement varies with the transverse
-        position relative to the tunnel axis. Its magnitude
-        increases from zero at the axis, reaches a maximum on
-        either side, and then decreases with increasing distance.
-    </p>
-
-    <p>
-        The displacement profile is antisymmetric: the magnitudes
-        on both sides are equal under the assumed symmetric
-        Gaussian settlement profile, but their signs are opposite.
-    </p>
-
-    <h3>5. Scope and limitations</h3>
-
-    <p>
-        This relationship provides an approximate estimate of
-        transverse horizontal surface displacement under
-        greenfield conditions. It is useful for preliminary
-        assessments and for studying the relationship between
-        vertical and horizontal ground movements.
-    </p>
-
-    <p>
-        The simplified approach does not explicitly account for
-        soil heterogeneity, groundwater conditions, construction
-        sequence, three-dimensional effects or soil–structure
-        interaction. Results should therefore be interpreted
-        with regard to the assumptions of the model and compared,
-        where possible, with field measurements or calibrated
-        numerical analyses.
-    </p>
-
+<h2 class="section-title">Horizontal displacement results</h2>
+<div class="result-grid">
+<div class="result-card"><p>Trough-width parameter (i)</p><strong id="horizontalOutI">–</strong><span class="unit">m</span></div>
+<div class="result-card"><p>Maximum signed settlement</p><strong id="horizontalOutSmax">–</strong><span class="unit">mm</span></div>
+<div class="result-card"><p>Horizontal displacement at selected x</p><strong id="horizontalOutPoint">–</strong><span class="unit">mm</span></div>
+<div class="result-card"><p>Maximum absolute horizontal displacement</p><strong id="horizontalOutMax">–</strong><span class="unit">mm</span></div>
 </div>
-
-
+<div class="chart-card"><h3>Transverse horizontal displacement profile</h3><p class="intro">Positive on the left (x &lt; 0), negative on the right (x &gt; 0), indicating movement towards the tunnel axis.</p><div class="chart-wrap"><svg id="horizontalChart" class="chart" viewBox="0 0 760 390" role="img" aria-label="Horizontal displacement profile"></svg></div></div>
+<div class="note"><h3>Calculation model and assumptions</h3>
+<p>Settlement(x) = −S<sub>max</sub> exp[−x²/(2i²)], with i = KH. The horizontal displacement is estimated from U<sub>h</sub>(x) = (x/H) × Settlement(x).</p>
+<p>The transverse coordinate x is negative on the left and positive on the right. Since settlement is negative, U<sub>h</sub> is positive on the left and negative on the right. U<sub>h</sub>(0) = 0. For this Gaussian formulation, the extrema occur at x = ±i.</p>
+<p>This is a simplified greenfield relationship. It does not explicitly model soil heterogeneity, groundwater, construction sequence, three-dimensional effects or soil–structure interaction.</p></div>
 </div>
-
 </section>
 
-<section id="about" class="welcome">
-    <h2>Scientific Approach</h2>
-    <p>
-        Each calculation method is documented with its equations,
-        assumptions, references, units and validation examples.
-    </p>
+<section id="parametric" class="anchor">
+<div class="calculator">
+<h2 class="section-title">Module 3 – Parametric Studies</h2>
+<p class="intro">Interactive one-at-a-time sensitivity analyses based on the same Gaussian settlement model as Module 1. In each study, one parameter varies while the remaining reference parameters are held constant.</p>
+<h3>Reference parameters</h3>
+<div class="input-grid">
+<div><label for="pD">Tunnel diameter, D</label><input id="pD" type="number" value="5" min="0.1" step="any"><span class="unit">m</span></div>
+<div><label for="pH">Axis depth, H</label><input id="pH" type="number" value="10" min="0.1" step="any"><span class="unit">m</span></div>
+<div><label for="pVL">Volume loss, V<sub>L</sub></label><input id="pVL" type="number" value="1" min="0" max="99.9" step="any"><span class="unit">%</span></div>
+<div><label for="pK">Reference coefficient, K</label><input id="pK" type="number" value="0.5" min="0.01" step="any"><span class="unit">Dimensionless</span></div>
+</div>
+<div class="buttons"><button class="calculate" onclick="runParametricStudies()">Update all studies</button><button class="reset" onclick="resetParametric()">Reset reference values</button></div>
+<div id="parametricError" class="error" role="alert"></div>
+
+<div class="study">
+<h3>Study 1 – Influence of tunnel diameter (D)</h3>
+<p class="study-description">Five diameter values are compared while H, V<sub>L</sub> and K remain constant. The values are generated using multipliers of 0.6, 0.8, 1.0, 1.2 and 1.4 applied to the reference diameter.</p>
+<div class="chart-wrap"><svg id="chartD" class="chart" viewBox="0 0 760 390" role="img" aria-label="Settlement profiles for different tunnel diameters"></svg></div><div id="legendD" class="legend"></div>
+</div>
+<div class="study">
+<h3>Study 2 – Influence of axis depth (H)</h3>
+<p class="study-description">Five axis depths are compared while D, V<sub>L</sub> and K remain constant. The same multipliers are applied to the reference depth.</p>
+<div class="chart-wrap"><svg id="chartH" class="chart" viewBox="0 0 760 390" role="img" aria-label="Settlement profiles for different tunnel depths"></svg></div><div id="legendH" class="legend"></div>
+</div>
+<div class="study">
+<h3>Study 3 – Influence of volume loss (V<sub>L</sub>)</h3>
+<p class="study-description">Five volume-loss values are compared while D, H and K remain constant. The values correspond to 0.2, 0.5, 1.0, 1.5 and 2.0 times the reference volume loss. If the reference loss is zero, illustrative nonzero values are used only after the user changes the reference input.</p>
+<div class="chart-wrap"><svg id="chartVL" class="chart" viewBox="0 0 760 390" role="img" aria-label="Settlement profiles for different volume losses"></svg></div><div id="legendVL" class="legend"></div>
+</div>
+<div class="study">
+<h3>Study 4 – Influence of ground coefficient (K)</h3>
+<p class="study-description">Comparison of two illustrative ground cases using the same D, H and V<sub>L</sub>: sand with K = 0.35 and clay with K = 0.50. These coefficients are representative study assumptions, not universal constants; site-specific calibration and references should guide their selection.</p>
+<div class="chart-wrap"><svg id="chartK" class="chart" viewBox="0 0 760 390" role="img" aria-label="Settlement profiles for sand and clay coefficient cases"></svg></div><div id="legendK" class="legend"></div>
+</div>
+<div class="note"><h3>Interpretation and scope</h3>
+<p>For each curve, the settlement trough is recalculated using A = πD²/4, V<sub>s</sub> = (V<sub>L</sub>/100)A, i = KH and S<sub>max</sub> = V<sub>s</sub>/(√(2π)i). The horizontal plotting range is adapted to the largest trough-width parameter in the study so that all profiles can be compared on the same axes.</p>
+<p>These are one-factor-at-a-time sensitivity studies. They illustrate the mathematical influence of each input within the adopted Gaussian model; they do not constitute a probabilistic analysis or a validation against field observations. The model assumptions and limitations stated in Module 1 remain applicable.</p></div>
+</div>
 </section>
 
+<section id="about" class="welcome anchor"><h2>Scientific approach</h2><p>Each calculation module is intended to document its governing equations, assumptions, units, references and validation basis. Modules 4 and 5 will extend the platform to numerical-result comparison and published field case studies.</p></section>
 </main>
-
-<footer>
-    Tunnel Calculation Pro | Scientific Research and Engineering
-</footer>
+<footer>Tunnel Calculation Pro | Scientific Research and Engineering</footer>
 
 <script>
-
-// ========================================
-// PECK (1969) - CALCULATION ENGINE
-// ========================================
-
-function calculatePeck() {
-
-    const D = Number(document.getElementById("diameter").value);
-    const z0 = Number(document.getElementById("depth").value);
-    const VL = Number(document.getElementById("volumeLoss").value);
-    const K = Number(document.getElementById("coefficient").value);
-    const x = Number(document.getElementById("distance").value);
-
-    const error = document.getElementById("error");
-    const results = document.getElementById("results");
-
-    error.style.display = "none";
-    results.style.display = "none";
-
-    // Input validation
-
-    if (
-        !Number.isFinite(D) || D <= 0 ||
-        !Number.isFinite(z0) || z0 <= 0 ||
-        !Number.isFinite(VL) || VL < 0 || VL >= 100 ||
-        !Number.isFinite(K) || K <= 0 ||
-        !Number.isFinite(x)
-    ) {
-
-        error.textContent =
-            "Please enter valid values. D, z0 and K must be positive. Volume loss must be between 0 and 100%.";
-
-        error.style.display = "block";
-        return;
-    }
-
-    // Convert volume loss from percentage to decimal
-
-    const volumeLoss = VL / 100;
-
-    // Settlement trough width parameter
-
-    const i = K * z0;
-
-    // Excavated tunnel area (m²)
-
-    const excavationArea = Math.PI * D * D / 4;
-
-    // Settlement trough volume per unit tunnel length (m²)
-
-    const Vs = volumeLoss * excavationArea;
-
-    // Maximum settlement magnitude (m)
-
-    const Smax = Vs / (Math.sqrt(2 * Math.PI) * i);
-
-    // Settlement magnitude at selected distance (m)
-
-    const Sv = Smax * Math.exp(
-        -(x * x) / (2 * i * i)
-    );
-
-    // Convert to millimetres and apply negative sign
-
-    const SmaxMM = -Smax * 1000;
-    const SvMM = -Sv * 1000;
-
-    // Display results
-
-    document.getElementById("outI").textContent =
-        i.toFixed(3);
-
-    document.getElementById("outVs").textContent =
-        Vs.toFixed(5);
-
-    document.getElementById("outMax").textContent =
-        SmaxMM.toFixed(2);
-
-    document.getElementById("outPoint").textContent =
-        SvMM.toFixed(2);
-
-    // Generate settlement table
-
-    const table = document.getElementById("resultTable");
-
-    table.innerHTML = "";
-
-    for (let n = -3; n <= 3; n++) {
-
-        const position = n * i;
-
-        const settlement =
-            -Smax * Math.exp(
-                -(position * position) / (2 * i * i)
-            ) * 1000;
-
-        const row = document.createElement("tr");
-
-        const cellX = document.createElement("td");
-        const cellS = document.createElement("td");
-
-        cellX.textContent = position.toFixed(3);
-        cellS.textContent = settlement.toFixed(3);
-
-        row.appendChild(cellX);
-        row.appendChild(cellS);
-
-        table.appendChild(row);
-    }
-
-    // Draw the negative settlement trough
-
-    drawChart(i, Math.abs(SmaxMM), x, Math.abs(SvMM));
-
-    results.style.display = "block";
-
-    results.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-
+const $ = id => document.getElementById(id);
+function readPositive(id,label,allowZero=false){
+ const v=Number($(id).value);
+ if(!Number.isFinite(v)||(allowZero?v<0:v<=0)) throw new Error(label+" must be "+(allowZero?"non-negative.":"greater than zero."));
+ return v;
 }
-
-
-// ========================================
-// SETTLEMENT GRAPH - NEGATIVE DOWNWARD
-// ========================================
-
-function drawChart(i, Smax, selectedX, selectedSv) {
-
-    const svg = document.getElementById("settlementChart");
-
-    const width = 760;
-    const height = 390;
-
-    const left = 75;
-    const right = 25;
-    const top = 30;
-    const bottom = 65;
-
-    const plotWidth = width - left - right;
-    const plotHeight = height - top - bottom;
-
-    const xMin = -3 * i;
-    const xMax = 3 * i;
-
-    // Negative vertical axis limit
-
-    const yMin = -1.2 * Smax;
-
-    const mapX = x =>
-        left + ((x - xMin) / (xMax - xMin)) * plotWidth;
-
-    // Zero at top, negative displacement downward
-
-    const mapY = y =>
-        top + ((-y) / (-yMin)) * plotHeight;
-
-    let html = "";
-
-    // Horizontal grid and negative labels
-
-    for (let n = 0; n <= 4; n++) {
-
-        const value = yMin * n / 4;
-        const y = mapY(value);
-
-        html += `
-        <line x1="${left}" y1="${y}"
-              x2="${width-right}" y2="${y}"
-              stroke="#e0e7ed"
-              stroke-width="1"/>
-
-        <text x="${left-10}" y="${y+4}"
-              text-anchor="end"
-              font-size="12"
-              fill="#526477">
-              ${value.toFixed(1)}
-        </text>`;
-    }
-
-    // Vertical axis
-
-    html += `
-    <line x1="${left}" y1="${top}"
-          x2="${left}" y2="${height-bottom}"
-          stroke="#263445"
-          stroke-width="1.5"/>`;
-
-    // Zero ground level
-
-    html += `
-    <line x1="${left}" y1="${mapY(0)}"
-          x2="${width-right}" y2="${mapY(0)}"
-          stroke="#263445"
-          stroke-width="1.5"/>`;
-
-    // Horizontal axis labels
-
-    for (let n = -3; n <= 3; n++) {
-
-        const value = n * i;
-        const x = mapX(value);
-
-        html += `
-        <text x="${x}" y="${height-bottom+22}"
-              text-anchor="middle"
-              font-size="12"
-              fill="#526477">
-              ${value.toFixed(1)}
-        </text>`;
-    }
-
-    // Gaussian curve
-
-    let points = [];
-
-    for (let j = 0; j <= 150; j++) {
-
-        const position =
-            xMin + (xMax - xMin) * j / 150;
-
-        const settlement =
-            -Smax * Math.exp(
-                -(position * position) / (2 * i * i)
-            );
-
-        points.push(
-            `${mapX(position).toFixed(2)},${mapY(settlement).toFixed(2)}`
-        );
-    }
-
-    html += `
-    <polyline points="${points.join(" ")}"
-        fill="none"
-        stroke="#17618a"
-        stroke-width="3"
-        stroke-linejoin="round"/>`;
-
-    // Maximum settlement point
-
-    html += `
-    <circle cx="${mapX(0)}"
-            cy="${mapY(-Smax)}"
-            r="5"
-            fill="#d17b29"/>
-
-    <text x="${mapX(0)+9}"
-          y="${mapY(-Smax)-12}"
-          font-size="13"
-          fill="#12304a">
-          Sv,max = ${(-Smax).toFixed(2)} mm
-    </text>`;
-
-    // Selected point
-
-    if (selectedX >= xMin && selectedX <= xMax) {
-
-        const negativeSv = -selectedSv;
-
-        html += `
-        <line x1="${mapX(selectedX)}"
-              y1="${mapY(negativeSv)}"
-              x2="${mapX(selectedX)}"
-              y2="${mapY(0)}"
-              stroke="#d17b29"
-              stroke-width="1.5"
-              stroke-dasharray="5,4"/>
-
-        <circle cx="${mapX(selectedX)}"
-                cy="${mapY(negativeSv)}"
-                r="5"
-                fill="#d17b29"/>`;
-    }
-
-    // Axis titles
-
-    html += `
-    <text x="${width/2}"
-          y="${height-10}"
-          text-anchor="middle"
-          font-size="14"
-          fill="#263445">
-          Distance from tunnel axis x (m)
-    </text>
-
-    <text x="18"
-          y="${height/2}"
-          transform="rotate(-90 18 ${height/2})"
-          text-anchor="middle"
-          font-size="13"
-          fill="#263445">
-          Vertical displacement (mm)
-    </text>`;
-
-    svg.innerHTML = html;
-
+function model(D,H,VL,K,x){
+ const area=Math.PI*D*D/4, Vs=(VL/100)*area, i=K*H;
+ const Smax=Vs/(Math.sqrt(2*Math.PI)*i);
+ return {area,Vs,i,Smax,settlement:-Smax*Math.exp(-(x*x)/(2*i*i))};
 }
-
-
-
-// ========================================
-// O'REILLY AND NEW (1982) - HORIZONTAL DISPLACEMENT
-// ========================================
-
-function calculateHorizontal() {
-
-    const D = Number(document.getElementById("horizontalDiameter").value);
-    const z0 = Number(document.getElementById("horizontalDepth").value);
-    const VL = Number(document.getElementById("horizontalVolumeLoss").value);
-    const K = Number(document.getElementById("horizontalCoefficient").value);
-    const x = Number(document.getElementById("horizontalDistance").value);
-
-    const error = document.getElementById("horizontalError");
-    const results = document.getElementById("horizontalResults");
-
-    error.style.display = "none";
-    results.style.display = "none";
-
-    if (
-        !Number.isFinite(D) || D <= 0 ||
-        !Number.isFinite(z0) || z0 <= 0 ||
-        !Number.isFinite(VL) || VL < 0 || VL >= 100 ||
-        !Number.isFinite(K) || K <= 0 ||
-        !Number.isFinite(x)
-    ) {
-        error.textContent =
-            "Please enter valid values. D, z0 and K must be positive. Volume loss must be between 0 and 100%.";
-        error.style.display = "block";
-        return;
-    }
-
-    const volumeLoss = VL / 100;
-    const i = K * z0;
-    const excavationArea = Math.PI * D * D / 4;
-    const Vs = volumeLoss * excavationArea;
-
-    // Positive magnitude of maximum settlement, in metres
-    const SmaxMagnitude = Vs / (Math.sqrt(2 * Math.PI) * i);
-
-    // Signed vertical settlement at the selected position, in millimetres
-    const SvMM = -SmaxMagnitude *
-        Math.exp(-(x * x) / (2 * i * i)) * 1000;
-
-    // O'Reilly and New radial-vector relation:
-    // uh(x) = (x / z0) * Sv(x)
-    const uhMM = (x / z0) * SvMM;
-
-    // Maximum absolute horizontal displacement occurs at x = +/- i
-    const uhMaxMagnitudeMM =
-        (i / z0) * SmaxMagnitude * Math.exp(-0.5) * 1000;
-
-    document.getElementById("horizontalOutI").textContent =
-        i.toFixed(3);
-
-    document.getElementById("horizontalOutSmax").textContent =
-        (-SmaxMagnitude * 1000).toFixed(2);
-
-    document.getElementById("horizontalOutPoint").textContent =
-        uhMM.toFixed(3);
-
-    document.getElementById("horizontalOutMax").textContent =
-        uhMaxMagnitudeMM.toFixed(3);
-
-    // Generate horizontal displacement table from -3i to +3i
-    const table = document.getElementById("horizontalResultTable");
-    table.innerHTML = "";
-
-    for (let n = -3; n <= 3; n++) {
-        const position = n * i;
-
-        const verticalSettlementMM = -SmaxMagnitude *
-            Math.exp(-(position * position) / (2 * i * i)) * 1000;
-
-        const horizontalDisplacementMM =
-            (position / z0) * verticalSettlementMM;
-
-        const row = document.createElement("tr");
-        const cellX = document.createElement("td");
-        const cellU = document.createElement("td");
-
-        cellX.textContent = position.toFixed(3);
-        cellU.textContent = horizontalDisplacementMM.toFixed(3);
-
-        row.appendChild(cellX);
-        row.appendChild(cellU);
-        table.appendChild(row);
-    }
-
-    drawHorizontalChart(i, uhMaxMagnitudeMM, x, uhMM);
-
-    results.style.display = "block";
-    results.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
+function showError(id,msg){$(id).textContent=msg;$(id).style.display="block";}
+function hideError(id){$(id).style.display="none";}
+function fmt(v,n=3){return Number(v).toFixed(n);}
+function drawSignedChart(svgId,series,xRange,yAbsMax,yTitle,options={}){
+ const svg=$(svgId),W=760,H=390,L=82,R=25,T=34,B=66,pw=W-L-R,ph=H-T-B;
+ const xMin=-xRange,xMax=xRange;
+ const yMin=options.negativeDown?-yAbsMax:-yAbsMax,yMax=options.negativeDown?0:yAbsMax;
+ const X=x=>L+(x-xMin)/(xMax-xMin)*pw;
+ const Y=y=>T+(yMax-y)/(yMax-yMin)*ph;
+ let s='';
+ for(let k=0;k<=4;k++){
+  const val=yMin+(yMax-yMin)*k/4,yy=Y(val);
+  s+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#e2e8ef"/>`;
+  s+=`<text x="${L-10}" y="${yy+4}" text-anchor="end" font-size="12" fill="#526477">${(val*1000).toFixed(1)}</text>`;
+ }
+ // Settlement plots have zero at the top; horizontal displacement uses zero at centre.
+ const zeroY=Y(0);
+ s+=`<line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#263445" stroke-width="1.4"/>`;
+ s+=`<line x1="${L}" y1="${zeroY}" x2="${W-R}" y2="${zeroY}" stroke="#263445" stroke-width="1.4"/>`;
+ for(let k=0;k<=6;k++){
+  const xx=xMin+(xMax-xMin)*k/6;
+  s+=`<text x="${X(xx)}" y="${H-B+22}" text-anchor="middle" font-size="12" fill="#526477">${xx.toFixed(1)}</text>`;
+ }
+ const colors=["#17618a","#d17b29","#2f855a","#805ad5","#c05675"];
+ series.forEach((ser,idx)=>{
+  let pts=[];
+  for(let j=0;j<=220;j++){
+   const x=xMin+(xMax-xMin)*j/220;
+   const y=ser.fn(x);
+   pts.push(`${X(x).toFixed(2)},${Y(y).toFixed(2)}`);
+  }
+  s+=`<polyline points="${pts.join(" ")}" fill="none" stroke="${colors[idx%colors.length]}" stroke-width="2.8" stroke-linejoin="round"/>`;
+ });
+ s+=`<text x="${W/2}" y="${H-12}" text-anchor="middle" font-size="14" fill="#263445">Transverse distance from tunnel axis, x (m)</text>`;
+ s+=`<text x="19" y="${H/2}" transform="rotate(-90 19 ${H/2})" text-anchor="middle" font-size="13" fill="#263445">${yTitle}</text>`;
+ if(options.negativeDown){s+=`<text x="${W-R-4}" y="${T-12}" text-anchor="end" font-size="11" fill="#718096">Ground level (zero settlement)</text>`;}
+ svg.innerHTML=s;
+ const legendId=options.legendId;
+ if(legendId){
+  $(legendId).innerHTML=series.map((ser,i)=>`<span><i class="swatch" style="background:${colors[i%colors.length]}"></i>${ser.label}</span>`).join("");
+ }
 }
-
-
-// ========================================
-// HORIZONTAL DISPLACEMENT GRAPH
-// ========================================
-
-function drawHorizontalChart(i, maxAbsU, selectedX, selectedU) {
-
-    const svg = document.getElementById("horizontalChart");
-
-    const width = 760;
-    const height = 390;
-
-    const left = 75;
-    const right = 25;
-    const top = 30;
-    const bottom = 65;
-
-    const plotWidth = width - left - right;
-    const plotHeight = height - top - bottom;
-
-    const xMin = -3 * i;
-    const xMax = 3 * i;
-
-    const yLimit = maxAbsU > 0 ? 1.35 * maxAbsU : 1;
-
-    const mapX = x =>
-        left + ((x - xMin) / (xMax - xMin)) * plotWidth;
-
-    const mapY = y =>
-        top + ((yLimit - y) / (2 * yLimit)) * plotHeight;
-
-    let html = "";
-
-    // Horizontal grid and vertical-displacement scale
-    for (let n = -2; n <= 2; n++) {
-        const value = yLimit * n / 2;
-        const y = mapY(value);
-
-        html += `
-        <line x1="${left}" y1="${y}"
-              x2="${width-right}" y2="${y}"
-              stroke="#e0e7ed" stroke-width="1"/>
-        <text x="${left-10}" y="${y+4}"
-              text-anchor="end" font-size="12" fill="#526477">
-              ${value.toFixed(2)}
-        </text>`;
-    }
-
-    // Vertical axis
-    html += `
-    <line x1="${left}" y1="${top}"
-          x2="${left}" y2="${height-bottom}"
-          stroke="#263445" stroke-width="1.5"/>`;
-
-    // Zero horizontal displacement line
-    html += `
-    <line x1="${left}" y1="${mapY(0)}"
-          x2="${width-right}" y2="${mapY(0)}"
-          stroke="#263445" stroke-width="1.5"/>`;
-
-    // Horizontal axis labels
-    for (let n = -3; n <= 3; n++) {
-        const value = n * i;
-        const x = mapX(value);
-
-        html += `
-        <text x="${x}" y="${height-bottom+22}"
-              text-anchor="middle" font-size="12" fill="#526477">
-              ${value.toFixed(1)}
-        </text>`;
-    }
-
-    // Horizontal displacement curve
-    const points = [];
-
-    for (let j = 0; j <= 200; j++) {
-        const position = xMin + (xMax - xMin) * j / 200;
-
-        // Normalized curve; maxAbsU is the absolute displacement at x = +/-i
-        const displacement =
-            -maxAbsU * (position / i) *
-            Math.exp(0.5 - (position * position) / (2 * i * i));
-
-        points.push(
-            `${mapX(position).toFixed(2)},${mapY(displacement).toFixed(2)}`
-        );
-    }
-
-    html += `
-    <polyline points="${points.join(" ")}"
-        fill="none" stroke="#17618a" stroke-width="3"
-        stroke-linejoin="round"/>`;
-
-    // Mark the two extrema at x = -i and x = +i
-    const leftMaximum = maxAbsU;
-    const rightMinimum = -maxAbsU;
-
-    html += `
-    <circle cx="${mapX(-i)}" cy="${mapY(leftMaximum)}"
-            r="5" fill="#d17b29"/>
-    <circle cx="${mapX(i)}" cy="${mapY(rightMinimum)}"
-            r="5" fill="#d17b29"/>`;
-
-    // Mark selected position
-    if (selectedX >= xMin && selectedX <= xMax) {
-        html += `
-        <line x1="${mapX(selectedX)}" y1="${mapY(selectedU)}"
-              x2="${mapX(selectedX)}" y2="${mapY(0)}"
-              stroke="#d17b29" stroke-width="1.5"
-              stroke-dasharray="5,4"/>
-        <circle cx="${mapX(selectedX)}" cy="${mapY(selectedU)}"
-                r="5" fill="#d17b29"/>`;
-    }
-
-    // Axis titles
-    html += `
-    <text x="${width/2}" y="${height-10}"
-          text-anchor="middle" font-size="14" fill="#263445">
-          Distance from tunnel axis x (m)
-    </text>
-
-    <text x="18" y="${height/2}"
-          transform="rotate(-90 18 ${height/2})"
-          text-anchor="middle" font-size="13" fill="#263445">
-          Horizontal displacement uₕ (mm)
-    </text>`;
-
-    svg.innerHTML = html;
+function drawSettlementSingle(svgId,i,Smax,selectedX=null){
+ const series=[{label:"Settlement",fn:x=>-Smax*Math.exp(-x*x/(2*i*i))}];
+ drawSignedChart(svgId,series,3*i,Math.max(Smax*1.2,1e-9),"Settlement (mm)",{negativeDown:true});
 }
-
-
-// ========================================
-// RESET HORIZONTAL DISPLACEMENT
-// ========================================
-
-function resetHorizontal() {
-
-    document.getElementById("horizontalDiameter").value = 5;
-    document.getElementById("horizontalDepth").value = 10;
-    document.getElementById("horizontalVolumeLoss").value = 1;
-    document.getElementById("horizontalCoefficient").value = 0.5;
-    document.getElementById("horizontalDistance").value = 0;
-
-    document.getElementById("horizontalResults").style.display = "none";
-    document.getElementById("horizontalError").style.display = "none";
+function calculatePeck(){
+ hideError("error");$("results").style.display="none";
+ try{
+  const D=readPositive("diameter","D"),H=readPositive("depth","H"),VL=readPositive("volumeLoss","V_L",true),K=readPositive("coefficient","K"),x=Number($("distance").value);
+  if(!Number.isFinite(x))throw new Error("Distance x must be a finite number.");
+  if(VL>=100)throw new Error("Volume loss must be lower than 100%.");
+  const r=model(D,H,VL,K,x);
+  $("outI").textContent=fmt(r.i);$("outVs").textContent=fmt(r.Vs,5);
+  $("outMax").textContent=fmt(-r.Smax*1000,2);$("outPoint").textContent=fmt(r.settlement*1000,2);
+  drawSettlementSingle("settlementChart",r.i,r.Smax);
+  $("results").style.display="block";
+ }catch(e){showError("error",e.message);}
 }
-
-
-// ========================================
-// RESET
-// ========================================
-
-function resetPeck() {
-
-    document.getElementById("diameter").value = 5;
-    document.getElementById("depth").value = 10;
-    document.getElementById("volumeLoss").value = 1;
-    document.getElementById("coefficient").value = 0.5;
-    document.getElementById("distance").value = 0;
-
-    document.getElementById("results").style.display = "none";
-    document.getElementById("error").style.display = "none";
-
+function resetPeck(){
+ $("diameter").value=5;$("depth").value=10;$("volumeLoss").value=1;$("coefficient").value=.5;$("distance").value=0;
+ $("results").style.display="none";hideError("error");
 }
-
+function calculateHorizontal(){
+ hideError("horizontalError");$("horizontalResults").style.display="none";
+ try{
+  const D=readPositive("horizontalDiameter","D"),H=readPositive("horizontalDepth","H"),VL=readPositive("horizontalVolumeLoss","V_L",true),K=readPositive("horizontalCoefficient","K"),x=Number($("horizontalDistance").value);
+  if(!Number.isFinite(x))throw new Error("Distance x must be a finite number.");
+  if(VL>=100)throw new Error("Volume loss must be lower than 100%.");
+  const r=model(D,H,VL,K,x),Sv=r.settlement,uh=(x/H)*Sv,uhMax=(r.i/H)*r.Smax*Math.exp(-.5);
+  $("horizontalOutI").textContent=fmt(r.i);$("horizontalOutSmax").textContent=fmt(-r.Smax*1000,2);
+  $("horizontalOutPoint").textContent=fmt(uh*1000,3);$("horizontalOutMax").textContent=fmt(uhMax*1000,3);
+  const series=[{label:"Horizontal displacement",fn:xx=>(xx/H)*(-r.Smax*Math.exp(-xx*xx/(2*r.i*r.i)))}];
+  drawSignedChart("horizontalChart",series,3*r.i,Math.max(uhMax*1.35,1e-9),"Horizontal displacement U_h (mm)",{negativeDown:false});
+  $("horizontalResults").style.display="block";
+ }catch(e){showError("horizontalError",e.message);}
+}
+function resetHorizontal(){
+ $("horizontalDiameter").value=5;$("horizontalDepth").value=10;$("horizontalVolumeLoss").value=1;$("horizontalCoefficient").value=.5;$("horizontalDistance").value=0;
+ $("horizontalResults").style.display="none";hideError("horizontalError");
+}
+function runParametricStudies(){
+ hideError("parametricError");
+ try{
+  const D=readPositive("pD","D"),H=readPositive("pH","H"),VL=readPositive("pVL","V_L",true),K=readPositive("pK","K");
+  if(VL>=100)throw new Error("Reference volume loss must be lower than 100%.");
+  const multipliers=[.6,.8,1,1.2,1.4];
+  function makeSeries(param,values){
+   return values.map((v,idx)=>{
+    const p={D,H,VL,K};p[param]=v;
+    const r=model(p.D,p.H,p.VL,p.K,0);
+    return {label:`${param} = ${fmt(v,2)}${param==="VL"?"%":" m"}`,fn:x=>-r.Smax*Math.exp(-x*x/(2*r.i*r.i))};
+   });
+  }
+  const dVals=multipliers.map(m=>D*m),hVals=multipliers.map(m=>H*m);
+  const vlFactors=[.2,.5,1,1.5,2],vlVals=vlFactors.map(f=>VL*f);
+  if(VL===0)vlVals.splice(0,vlVals.length,0.2,0.5,1,1.5,2);
+  const dSeries=makeSeries("D",dVals),hSeries=makeSeries("H",hVals),vlSeries=makeSeries("VL",vlVals);
+  const kCases=[{K:.35,label:"Sand (K = 0.35)"},{K:.50,label:"Clay (K = 0.50)"}];
+  const kSeries=kCases.map(c=>{const r=model(D,H,VL,c.K,0);return {label:c.label,fn:x=>-r.Smax*Math.exp(-x*x/(2*r.i*r.i))};});
+  function maxS(series){let m=0;series.forEach(s=>{for(let j=0;j<=100;j++){const x=-100+j*2;m=Math.max(m,Math.abs(s.fn(x)));}});return m;}
+  const dRange=3*Math.max(...dVals.map(v=>K*H)),hRange=3*Math.max(...hVals.map(v=>K*v)),vlRange=3*K*H,kRange=3*Math.max(...kCases.map(c=>c.K*H));
+  drawSignedChart("chartD",dSeries,dRange,Math.max(...dSeries.map(s=>Math.abs(s.fn(0))))*1.2,"Settlement (mm)",{negativeDown:true,legendId:"legendD"});
+  drawSignedChart("chartH",hSeries,hRange,Math.max(...hSeries.map(s=>Math.abs(s.fn(0))))*1.2,"Settlement (mm)",{negativeDown:true,legendId:"legendH"});
+  drawSignedChart("chartVL",vlSeries,vlRange,Math.max(...vlSeries.map(s=>Math.abs(s.fn(0))))*1.2,"Settlement (mm)",{negativeDown:true,legendId:"legendVL"});
+  drawSignedChart("chartK",kSeries,kRange,Math.max(...kSeries.map(s=>Math.abs(s.fn(0))))*1.2,"Settlement (mm)",{negativeDown:true,legendId:"legendK"});
+ }catch(e){showError("parametricError",e.message);}
+}
+function resetParametric(){
+ $("pD").value=5;$("pH").value=10;$("pVL").value=1;$("pK").value=.5;runParametricStudies();
+}
+["pD","pH","pVL","pK"].forEach(id=>$(id).addEventListener("change",runParametricStudies));
+runParametricStudies();
 </script>
-
 </body>
 </html>
