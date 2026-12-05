@@ -46,7 +46,7 @@ footer{margin-top:48px;padding:22px;text-align:center;background:#12304a;color:#
 <p>Scientific Platform for Tunnel-Induced Ground Displacement Prediction and Analysis</p>
 </header>
 <nav>
-<a href="#home">Home</a><a href="#modules">Calculation Modules</a><a href="#peck">Vertical Settlement</a><a href="#horizontal">Horizontal Displacement</a><a href="#parametric">Parametric Studies</a><a href="#about">About</a>
+<a href="#home">Home</a><a href="#modules">Calculation Modules</a><a href="#peck">Vertical Settlement</a><a href="#horizontal">Horizontal Displacement</a><a href="#parametric">Parametric Studies</a><a href="#numerical">Numerical Comparison</a><a href="#about">About</a>
 </nav>
 <main id="home">
 <section class="welcome">
@@ -57,7 +57,7 @@ footer{margin-top:48px;padding:22px;text-align:center;background:#12304a;color:#
 <div class="module"><h3>1. Vertical Settlement</h3><p>Prediction of the transverse surface settlement trough using the Gaussian formulation associated with Peck.</p><span class="status">Calculator available</span><p><a href="#peck">Open module →</a></p></div>
 <div class="module"><h3>2. Horizontal Displacement</h3><p>Estimation of transverse horizontal ground movement using the relationship of O’Reilly and New.</p><span class="status">Calculator available</span><p><a href="#horizontal">Open module →</a></p></div>
 <div class="module"><h3>3. Parametric Studies</h3><p>Investigation of the influence of tunnel diameter, axis depth, volume loss and ground coefficient.</p><span class="status">Interactive studies</span><p><a href="#parametric">Open module →</a></p></div>
-<div class="module"><h3>4. Analytical and Numerical Comparison</h3><p>Planned comparison of analytical predictions with results exported from numerical models.</p><span class="status">Next development stage</span></div>
+<div class="module"><h3>4. Analytical and Numerical Comparison</h3><p>Comparison of Peck and O’Reilly–New analytical predictions with user-provided numerical results.</p><span class="status">Calculator available</span><p><a href="#numerical">Open module →</a></p></div>
 <div class="module"><h3>5. Published Case-Study Validation</h3><p>Planned assessment against documented field measurements reported in published case studies.</p><span class="status">Next development stage</span></div>
 </section>
 
@@ -162,7 +162,105 @@ footer{margin-top:48px;padding:22px;text-align:center;background:#12304a;color:#
 </div>
 </section>
 
-<section id="about" class="welcome anchor"><h2>Scientific approach</h2><p>Each calculation module is intended to document its governing equations, assumptions, units, references and validation basis. Modules 4 and 5 will extend the platform to numerical-result comparison and published field case studies.</p></section>
+
+<section id="numerical" class="anchor">
+ <div class="calculator">
+  <h2 class="section-title">Module 4 – Analytical and Numerical Comparison</h2>
+  <p class="intro">Compare the analytical surface-displacement estimates with numerical results exported from any finite-element software. Numerical values are supplied by the user; this platform does not perform a finite-element calculation.</p>
+
+  <h3>Analytical reference parameters</h3>
+  <div class="input-grid">
+   <div><label for="cmpD">Tunnel diameter (D)</label><input id="cmpD" type="number" value="5" min="0.001" step="any"><span class="unit">m</span></div>
+   <div><label for="cmpH">Axis depth (H)</label><input id="cmpH" type="number" value="10" min="0.001" step="any"><span class="unit">m – ground surface to tunnel axis</span></div>
+   <div><label for="cmpVL">Volume loss (V<sub>L</sub>)</label><input id="cmpVL" type="number" value="1" min="0" max="99.999" step="any"><span class="unit">%</span></div>
+   <div><label for="cmpK">Ground coefficient (K)</label><input id="cmpK" type="number" value="0.5" min="0.001" step="any"><span class="unit">Dimensionless – user-defined</span></div>
+  </div>
+  <div class="buttons">
+   <button class="reset" type="button" onclick="copyPeckParameters()">Load values from Module 1</button>
+  </div>
+
+  <h3 style="margin-top:26px">Numerical results (MEF)</h3>
+  <p class="study-description">Enter at least three measurement positions. You may import a CSV file or enter the values manually. Use one row per transverse coordinate.</p>
+  <div class="input-grid">
+   <div>
+    <label for="cmpFile">Import CSV file</label>
+    <input id="cmpFile" type="file" accept=".csv,text/csv">
+    <span class="unit">Required columns: x_m,Settlement_mm,Uh_mm</span>
+   </div>
+   <div>
+    <label for="cmpVerticalSign">Vertical sign convention in numerical data</label>
+    <select id="cmpVerticalSign">
+     <option value="1">Downward settlement is negative (standard)</option>
+     <option value="-1">Downward settlement is positive (reverse sign)</option>
+    </select>
+   </div>
+   <div>
+    <label for="cmpHorizontalSign">Horizontal sign convention in numerical data</label>
+    <select id="cmpHorizontalSign">
+     <option value="1">Positive left / negative right (standard)</option>
+     <option value="-1">Opposite convention (reverse sign)</option>
+    </select>
+   </div>
+  </div>
+  <div style="margin-top:16px">
+   <label for="cmpManual">Manual data entry</label>
+   <textarea id="cmpManual" rows="7" style="width:100%;padding:11px;border:1px solid #cbd5df;border-radius:6px;font:14px/1.5 Arial,sans-serif" placeholder="x_m,Settlement_mm,Uh_mm&#10;-6,-2.0,1.0&#10;-3,-8.0,3.0&#10;0,-12.0,0&#10;3,-8.5,-3.2&#10;6,-2.5,-1.1"></textarea>
+   <span class="unit">CSV-style rows: x in metres, Settlement and Uh in millimetres. A header row is optional. If only vertical comparison is available, leave the Uh column empty.</span>
+  </div>
+  <div class="buttons">
+   <button class="calculate" type="button" onclick="runNumericalComparison()">Compare analytical and numerical results</button>
+   <button class="reset" type="button" onclick="resetNumericalComparison()">Reset module</button>
+  </div>
+  <div id="cmpError" class="error" role="alert"></div>
+ </div>
+
+ <div id="cmpResults" class="results">
+  <h2 class="section-title">Comparison results</h2>
+  <div class="note">
+   <strong>Data and comparison scope.</strong>
+   <p>The numerical values shown below are the values entered or imported by the user. Analytical values are calculated at exactly the same x-coordinates; no interpolation or extrapolation is performed. Both profiles refer to ground-surface transverse displacements.</p>
+  </div>
+
+  <div class="study">
+   <h3>4.1 – Vertical settlement comparison</h3>
+   <div id="cmpVerticalMetrics" class="result-grid"></div>
+   <div class="chart-card">
+    <h3>Settlement profile: analytical model and MEF</h3>
+    <div class="legend" id="cmpVerticalLegend"></div>
+    <div class="chart-wrap"><svg id="cmpVerticalChart" class="chart" viewBox="0 0 760 390" role="img" aria-label="Comparison of vertical settlement from analytical model and numerical results"></svg></div>
+   </div>
+  </div>
+
+  <div class="study">
+   <h3>4.2 – Horizontal displacement comparison</h3>
+   <p class="study-description">The analytical horizontal displacement is estimated using the simplified relationship U<sub>h</sub>(x) = (x/H) × Settlement(x).</p>
+   <div id="cmpHorizontalMetrics" class="result-grid"></div>
+   <div class="chart-card">
+    <h3>Horizontal displacement profile: analytical model and MEF</h3>
+    <div class="legend" id="cmpHorizontalLegend"></div>
+    <div class="chart-wrap"><svg id="cmpHorizontalChart" class="chart" viewBox="0 0 760 390" role="img" aria-label="Comparison of horizontal displacement from analytical model and numerical results"></svg></div>
+   </div>
+  </div>
+
+  <div class="chart-card">
+   <h3>Point-by-point comparison data</h3>
+   <div style="overflow-x:auto">
+    <table id="cmpDataTable" style="width:100%;border-collapse:collapse;font-size:13px">
+     <thead><tr style="background:#f0f5f9"><th style="padding:9px;text-align:right">x (m)</th><th style="padding:9px;text-align:right">Settlement MEF (mm)</th><th style="padding:9px;text-align:right">Settlement analytical (mm)</th><th style="padding:9px;text-align:right">Uh MEF (mm)</th><th style="padding:9px;text-align:right">Uh analytical (mm)</th></tr></thead>
+     <tbody></tbody>
+    </table>
+   </div>
+  </div>
+  <div class="note">
+   <h3>Scientific interpretation and limitations</h3>
+   <p>MAE is the mean absolute error, RMSE is the root mean square error, R² is the coefficient of determination calculated with the numerical values as reference observations, and maximum absolute error is the largest pointwise absolute difference. A negative R² is possible; R² is undefined when the numerical reference values have zero variance.</p>
+   <p>Agreement between two profiles does not by itself validate a numerical model or establish the general validity of the analytical method. A meaningful comparison requires matched geometry, coordinate origin, observation level, sign convention and construction stage. Numerical results may also depend on mesh density, boundary conditions, constitutive model, groundwater conditions, excavation sequence and support installation.</p>
+   <p>The horizontal relationship used here is a simplified surface estimate. It is not a full subsurface displacement field and should not be compared with numerical values extracted at an arbitrary depth.</p>
+  </div>
+ </div>
+</section>
+
+<section id="about" class="welcome anchor"><h2>Scientific approach</h2><p>Each calculation module is intended to document its governing equations, assumptions, units, references and validation basis. Module 4 provides comparison with user-supplied numerical results. Module 5 is reserved for validation against documented field case studies.</p></section>
 </main>
 <footer>Tunnel Calculation Pro | Scientific Research and Engineering</footer>
 
@@ -291,6 +389,157 @@ function resetParametric(){
 }
 ["pD","pH","pVL","pK"].forEach(id=>$(id).addEventListener("change",runParametricStudies));
 runParametricStudies();
+
+// MODULE 4 – Analytical / numerical comparison
+let cmpImportedRows = null;
+
+function copyPeckParameters(){
+ const pairs=[["diameter","cmpD"],["depth","cmpH"],["volumeLoss","cmpVL"],["coefficient","cmpK"]];
+ pairs.forEach(([from,to])=>{$(to).value=$(from).value;});
+}
+
+function parseComparisonText(text){
+ const lines=text.replace(/\r/g,"").split("\n").map(v=>v.trim()).filter(v=>v.length);
+ const rows=[];
+ for(const line of lines){
+  const parts=line.split(/[;,\t]/).map(v=>v.trim());
+  if(!parts.length)continue;
+  const nums=parts.map(v=>v===""?null:Number(v.replace(",", ".")));
+  if(rows.length===0 && (Number.isNaN(nums[0]) || /^x/i.test(parts[0])))continue;
+  if(nums.length<2 || !Number.isFinite(nums[0]) || !Number.isFinite(nums[1]))continue;
+  const uh=(nums.length>=3 && nums[2]!==null && Number.isFinite(nums[2]))?nums[2]:null;
+  rows.push({x:nums[0],settlement:nums[1],uh});
+ }
+ return rows;
+}
+
+$("cmpFile").addEventListener("change",function(){
+ const file=this.files && this.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{$("cmpManual").value=String(reader.result||"");cmpImportedRows=null;};
+ reader.onerror=()=>showError("cmpError","The selected CSV file could not be read.");
+ reader.readAsText(file);
+});
+
+function metricSet(reference,predicted){
+ const n=reference.length;
+ const errors=reference.map((v,i)=>predicted[i]-v);
+ const mae=errors.reduce((a,e)=>a+Math.abs(e),0)/n;
+ const rmse=Math.sqrt(errors.reduce((a,e)=>a+e*e,0)/n);
+ const maxAbs=Math.max(...errors.map(Math.abs));
+ const mean=reference.reduce((a,v)=>a+v,0)/n;
+ const sst=reference.reduce((a,v)=>a+(v-mean)**2,0);
+ const sse=errors.reduce((a,e)=>a+e*e,0);
+ const r2=sst===0?null:1-sse/sst;
+ return {mae,rmse,maxAbs,r2};
+}
+
+function metricCards(target,m){
+ const r2Text=m.r2===null?"Undefined":fmt(m.r2,4);
+ $(target).innerHTML=[
+  ["MAE",fmt(m.mae,3)+" mm"],
+  ["RMSE",fmt(m.rmse,3)+" mm"],
+  ["R²",r2Text],
+  ["Maximum absolute error",fmt(m.maxAbs,3)+" mm"]
+ ].map(([label,value])=>`<div class="result-card"><p>${label}</p><strong>${value}</strong></div>`).join("");
+}
+
+function drawComparisonChart(svgId,rows,analyticalKey,numericalKey,yTitle,negativeDown,legendId){
+ const svg=$(svgId),W=760,H=390,L=82,R=25,T=34,B=66,pw=W-L-R,ph=H-T-B;
+ const xs=rows.map(r=>r.x), vals=rows.flatMap(r=>[r[analyticalKey],r[numericalKey]]);
+ let xMin=Math.min(...xs),xMax=Math.max(...xs);
+ if(xMin===xMax){xMin-=1;xMax+=1;}
+ const maxAbs=Math.max(...vals.map(Math.abs),0.1)*1.15;
+ const yMin=negativeDown?-maxAbs:-maxAbs,yMax=negativeDown?0:maxAbs;
+ const X=x=>L+(x-xMin)/(xMax-xMin)*pw;
+ const Y=y=>T+(yMax-y)/(yMax-yMin)*ph;
+ let s="";
+ for(let k=0;k<=4;k++){
+  const v=yMin+(yMax-yMin)*k/4,yy=Y(v);
+  s+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#e2e8ef"/>`;
+  s+=`<text x="${L-10}" y="${yy+4}" text-anchor="end" font-size="12" fill="#526477">${v.toFixed(1)}</text>`;
+ }
+ s+=`<line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#263445" stroke-width="1.4"/>`;
+ s+=`<line x1="${L}" y1="${Y(0)}" x2="${W-R}" y2="${Y(0)}" stroke="#263445" stroke-width="1.4"/>`;
+ for(let k=0;k<=6;k++){
+  const x=xMin+(xMax-xMin)*k/6;
+  s+=`<text x="${X(x)}" y="${H-B+22}" text-anchor="middle" font-size="12" fill="#526477">${x.toFixed(1)}</text>`;
+ }
+ const ordered=[...rows].sort((a,b)=>a.x-b.x);
+ const points=ordered.map(r=>`${X(r.x).toFixed(2)},${Y(r[analyticalKey]).toFixed(2)}`).join(" ");
+ s+=`<polyline points="${points}" fill="none" stroke="#17618a" stroke-width="2.8" stroke-linejoin="round"/>`;
+ ordered.forEach(r=>{s+=`<circle cx="${X(r.x)}" cy="${Y(r[numericalKey])}" r="5" fill="#d17b29" stroke="#fff" stroke-width="1.2"/>`;});
+ s+=`<text x="${W/2}" y="${H-12}" text-anchor="middle" font-size="14" fill="#263445">Transverse distance from tunnel axis, x (m)</text>`;
+ s+=`<text x="19" y="${H/2}" transform="rotate(-90 19 ${H/2})" text-anchor="middle" font-size="13" fill="#263445">${yTitle}</text>`;
+ if(negativeDown)s+=`<text x="${W-R-4}" y="${T-12}" text-anchor="end" font-size="11" fill="#718096">Ground level (zero settlement)</text>`;
+ svg.innerHTML=s;
+ $(legendId).innerHTML='<span><i class="swatch" style="background:#17618a"></i>Analytical prediction</span><span><i class="swatch" style="background:#d17b29;height:9px;width:9px;border-radius:50%"></i>Numerical results (MEF)</span>';
+}
+
+function runNumericalComparison(){
+ hideError("cmpError");$("cmpResults").style.display="none";
+ try{
+  const D=readPositive("cmpD","D"),H=readPositive("cmpH","H"),VL=readPositive("cmpVL","V_L",true),K=readPositive("cmpK","K");
+  if(VL>=100)throw new Error("Volume loss must be lower than 100%.");
+  let rows=parseComparisonText($("cmpManual").value);
+  if(rows.length<3)throw new Error("Please enter or import at least three valid data rows (x and vertical settlement).");
+  const seen=new Set();
+  rows.forEach(r=>{
+   if(seen.has(r.x))throw new Error("Each x-coordinate must be unique. Duplicate x = "+r.x+" m.");
+   seen.add(r.x);
+  });
+  rows.sort((a,b)=>a.x-b.x);
+  const vSign=Number($("cmpVerticalSign").value),hSign=Number($("cmpHorizontalSign").value);
+  const i=K*H,area=Math.PI*D*D/4,Vs=(VL/100)*area,Smax=Vs/(Math.sqrt(2*Math.PI)*i);
+  rows=rows.map(r=>{
+   const analyticalSettlement=-Smax*Math.exp(-(r.x*r.x)/(2*i*i))*1000;
+   const analyticalUh=(r.x/H)*analyticalSettlement;
+   return {
+    x:r.x,
+    settlementMEF:r.settlement*vSign,
+    settlementAnalytical:analyticalSettlement,
+    uhMEF:r.uh===null?null:r.uh*hSign,
+    uhAnalytical:analyticalUh
+   };
+  });
+  const vertical=metricSet(rows.map(r=>r.settlementMEF),rows.map(r=>r.settlementAnalytical));
+  metricCards("cmpVerticalMetrics",vertical);
+  drawComparisonChart("cmpVerticalChart",rows,"settlementAnalytical","settlementMEF","Settlement (mm)",true,"cmpVerticalLegend");
+
+  const hRows=rows.filter(r=>r.uhMEF!==null);
+  if(hRows.length>=3){
+   const horizontal=metricSet(hRows.map(r=>r.uhMEF),hRows.map(r=>r.uhAnalytical));
+   metricCards("cmpHorizontalMetrics",horizontal);
+   drawComparisonChart("cmpHorizontalChart",hRows,"uhAnalytical","uhMEF","Horizontal displacement U_h (mm)",false,"cmpHorizontalLegend");
+   $("cmpHorizontalMetrics").parentElement.style.display="grid";
+   $("cmpHorizontalChart").parentElement.parentElement.style.display="block";
+  }else{
+   $("cmpHorizontalMetrics").innerHTML='<div class="note">Horizontal comparison not calculated: provide at least three numerical Uh values in the third CSV column.</div>';
+   $("cmpHorizontalChart").innerHTML="";
+   $("cmpHorizontalLegend").innerHTML="";
+  }
+
+  const tbody=$("cmpDataTable").querySelector("tbody");
+  tbody.innerHTML=rows.map(r=>`<tr>
+   <td style="padding:8px;text-align:right;border-bottom:1px solid #e1e7ed">${fmt(r.x,3)}</td>
+   <td style="padding:8px;text-align:right;border-bottom:1px solid #e1e7ed">${fmt(r.settlementMEF,3)}</td>
+   <td style="padding:8px;text-align:right;border-bottom:1px solid #e1e7ed">${fmt(r.settlementAnalytical,3)}</td>
+   <td style="padding:8px;text-align:right;border-bottom:1px solid #e1e7ed">${r.uhMEF===null?"—":fmt(r.uhMEF,3)}</td>
+   <td style="padding:8px;text-align:right;border-bottom:1px solid #e1e7ed">${fmt(r.uhAnalytical,3)}</td>
+  </tr>`).join("");
+  $("cmpResults").style.display="block";
+ }catch(e){showError("cmpError",e.message);}
+}
+
+function resetNumericalComparison(){
+ $("cmpD").value=5;$("cmpH").value=10;$("cmpVL").value=1;$("cmpK").value=.5;
+ $("cmpFile").value="";$("cmpManual").value="";
+ $("cmpVerticalSign").value="1";$("cmpHorizontalSign").value="1";
+ $("cmpResults").style.display="none";hideError("cmpError");
+}
+
 </script>
 </body>
 </html>
+
