@@ -46,7 +46,7 @@ footer{margin-top:48px;padding:22px;text-align:center;background:#12304a;color:#
 <p>Scientific Platform for Tunnel-Induced Ground Displacement Prediction and Analysis</p>
 </header>
 <nav>
-<a href="#home">Home</a><a href="#modules">Calculation Modules</a><a href="#peck">Vertical Settlement</a><a href="#horizontal">Horizontal Displacement</a><a href="#parametric">Parametric Studies</a><a href="#numerical">Numerical Comparison</a><a href="#about">About</a>
+<a href="#home">Home</a><a href="#modules">Calculation Modules</a><a href="#peck">Vertical Settlement</a><a href="#horizontal">Horizontal Displacement</a><a href="#parametric">Parametric Studies</a><a href="#numerical">Numerical Comparison</a><a href="#casevalidation">Case-Study Validation</a><a href="#about">About</a>
 </nav>
 <main id="home">
 <section class="welcome">
@@ -58,7 +58,7 @@ footer{margin-top:48px;padding:22px;text-align:center;background:#12304a;color:#
 <div class="module"><h3>2. Horizontal Displacement</h3><p>Estimation of transverse horizontal ground movement using the relationship of O’Reilly and New.</p><span class="status">Calculator available</span><p><a href="#horizontal">Open module →</a></p></div>
 <div class="module"><h3>3. Parametric Studies</h3><p>Investigation of the influence of tunnel diameter, axis depth, volume loss and ground coefficient.</p><span class="status">Interactive studies</span><p><a href="#parametric">Open module →</a></p></div>
 <div class="module"><h3>4. Analytical and Numerical Comparison</h3><p>Comparison of Peck and O’Reilly–New analytical predictions with user-provided numerical results.</p><span class="status">Calculator available</span><p><a href="#numerical">Open module →</a></p></div>
-<div class="module"><h3>5. Published Case-Study Validation</h3><p>Planned assessment against documented field measurements reported in published case studies.</p><span class="status">Next development stage</span></div>
+<div class="module"><h3>5. Published Case-Study Validation</h3><p>Planned assessment against documented field measurements reported in published case studies.</p><span class="status">Validation workspace available</span><p><a href="#casevalidation">Open module →</a></p></div>
 </section>
 
 <section id="peck" class="anchor">
@@ -260,7 +260,80 @@ footer{margin-top:48px;padding:22px;text-align:center;background:#12304a;color:#
  </div>
 </section>
 
-<section id="about" class="welcome anchor"><h2>Scientific approach</h2><p>Each calculation module is intended to document its governing equations, assumptions, units, references and validation basis. Module 4 provides comparison with user-supplied numerical results. Module 5 is reserved for validation against documented field case studies.</p></section>
+
+<section id="casevalidation" class="anchor">
+ <div class="calculator">
+  <h2 class="section-title">Module 5 – Published Case-Study Validation</h2>
+  <p class="intro">Evaluate the Peck-type Gaussian settlement prediction against field measurements reported in a published tunnel case study. The measured profile must be entered or imported by the user; no synthetic field measurements are embedded in this module.</p>
+
+  <div class="note">
+   <strong>Scientific status of this first version.</strong>
+   <p>This workspace performs a point-by-point comparison between a documented field profile and the analytical prediction. A case-study reference and its measured coordinates must be traceable to the original publication. Summary values taken from a review table are not a substitute for the original transverse measurement profile.</p>
+  </div>
+
+  <h3 style="margin-top:24px">5.1 – Case-study identification</h3>
+  <div class="input-grid">
+   <div><label for="caseName">Case-study name</label><input id="caseName" type="text" placeholder="e.g. Milan Metro Line 5 – monitoring section"></div>
+   <div><label for="caseLocation">Location / project</label><input id="caseLocation" type="text" placeholder="City, metro line, tunnel section"></div>
+   <div><label for="caseAuthors">Authors</label><input id="caseAuthors" type="text" placeholder="Authors as cited in the publication"></div>
+   <div><label for="caseYear">Publication year</label><input id="caseYear" type="number" min="1900" max="2100" step="1" placeholder="2013"></div>
+   <div><label for="caseReference">Full reference / DOI / URL</label><input id="caseReference" type="text" placeholder="Journal, volume, pages, DOI or stable URL"></div>
+   <div><label for="caseDataSource">Source of measurement data</label><select id="caseDataSource"><option value="Original article table">Original article – table</option><option value="Original article figure digitised by user">Original article – figure digitised by user</option><option value="Supplementary data">Supplementary data</option><option value="Other documented source">Other documented source</option></select></div>
+  </div>
+
+  <h3 style="margin-top:26px">5.2 – Tunnel and analytical parameters</h3>
+  <div class="input-grid">
+   <div><label for="caseD">Tunnel diameter / equivalent width (D)</label><input id="caseD" type="number" value="5" min="0.001" step="any"><span class="unit">m – document if the section is non-circular</span></div>
+   <div><label for="caseH">Tunnel axis depth (H)</label><input id="caseH" type="number" value="10" min="0.001" step="any"><span class="unit">m – ground surface to tunnel axis</span></div>
+   <div><label for="caseVL">Volume loss (V<sub>L</sub>)</label><input id="caseVL" type="number" value="1" min="0" max="99.999" step="any"><span class="unit">% – use a documented value or state how it was derived</span></div>
+   <div><label for="caseK">Trough-width coefficient (K)</label><input id="caseK" type="number" value="0.5" min="0.001" step="any"><span class="unit">Dimensionless – cite or justify the selected value</span></div>
+   <div><label for="caseSign">Sign convention in field data</label><select id="caseSign"><option value="1">Downward settlement is negative</option><option value="-1">Downward settlement is positive</option></select></div>
+   <div><label for="caseStage">Monitoring / construction stage</label><input id="caseStage" type="text" placeholder="e.g. steady state, after passage of TBM"></div>
+  </div>
+
+  <h3 style="margin-top:26px">5.3 – Field measurements</h3>
+  <p class="study-description">Import a CSV file or paste the measured transverse profile. Required columns: <strong>x_m</strong> and <strong>settlement_mm</strong>. Use one row per monitoring point, with x measured from the tunnel centre-line. At least three distinct points are required. The recommended decimal separator is a point; semicolon-separated files may also use decimal commas.</p>
+  <div class="input-grid">
+   <div><label for="caseFile">Import field-measurement CSV</label><input id="caseFile" type="file" accept=".csv,text/csv"><span class="unit">Columns: x_m;settlement_mm (or comma-separated)</span></div>
+   <div><label for="caseDataQuality">Data quality / processing note</label><input id="caseDataQuality" type="text" placeholder="e.g. raw levelling data; figure digitised; precision"></div>
+  </div>
+  <div style="margin-top:16px">
+   <label for="caseManual">Measured field profile</label>
+   <textarea id="caseManual" rows="8" style="width:100%;padding:11px;border:1px solid #cbd5df;border-radius:6px;font:14px/1.5 Arial,sans-serif" placeholder="x_m;settlement_mm&#10;-15; -1.2&#10;-10; -4.8&#10;-5; -12.5&#10;0; -18.0&#10;5; -12.1&#10;10; -4.5&#10;15; -1.0"></textarea>
+  </div>
+  <div class="buttons">
+   <button class="calculate" type="button" onclick="runCaseValidation()">Validate against field measurements</button>
+   <button class="reset" type="button" onclick="resetCaseValidation()">Reset module 5</button>
+  </div>
+  <div id="caseError" class="error" role="alert"></div>
+
+  <div class="results" id="caseResults">
+   <h3>5.4 – Validation results</h3>
+   <div id="caseSummary" class="note"></div>
+   <div id="caseMetrics" class="result-grid"></div>
+   <div class="chart-card">
+    <h3>Measured and predicted transverse settlement profiles</h3>
+    <div class="legend" id="caseLegend"></div>
+    <div class="chart-wrap"><svg id="caseChart" class="chart" viewBox="0 0 760 390" role="img" aria-label="Field measurements compared with Gaussian settlement prediction"></svg></div>
+   </div>
+   <div class="chart-card">
+    <h3>Point-by-point validation table</h3>
+    <div style="overflow-x:auto"><table id="caseTable" style="width:100%;border-collapse:collapse;font-size:13px">
+     <thead><tr style="background:#f0f5f9"><th style="padding:9px;text-align:right">x (m)</th><th style="padding:9px;text-align:right">Field settlement (mm)</th><th style="padding:9px;text-align:right">Peck prediction (mm)</th><th style="padding:9px;text-align:right">Prediction − field (mm)</th></tr></thead><tbody></tbody>
+    </table></div>
+   </div>
+  </div>
+
+  <div class="note">
+   <h3>5.5 – Equations, indicators and interpretation</h3>
+   <p>The calculation uses the same Gaussian formulation as Module 1: <em>i = KH</em>, <em>V<sub>s</sub> = (V<sub>L</sub>/100)πD²/4</em>, <em>S<sub>max</sub> = V<sub>s</sub>/(√(2π)i)</em>, and <em>S(x) = −S<sub>max</sub> exp[−x²/(2i²)]</em>. Predicted values are evaluated at the exact field-measurement coordinates; no interpolation or extrapolation is performed.</p>
+   <p>MAE, RMSE, R² and maximum absolute error are calculated with field measurements as reference values. R² can be negative and is undefined if all measured values are identical. These indicators describe agreement for the selected profile only; they do not establish universal validity of the model.</p>
+   <p><strong>Important:</strong> the result depends on the provenance and quality of the field data and on the selected D, H, V<sub>L</sub> and K. If V<sub>L</sub> or K is back-calculated from the same settlement profile, the comparison is a calibration rather than an independent validation. State this explicitly in any scientific use.</p>
+  </div>
+ </div>
+</section>
+
+<section id="about" class="welcome anchor"><h2>Scientific approach</h2><p>Each calculation module is intended to document its governing equations, assumptions, units, references and validation basis. Module 4 provides comparison with user-supplied numerical results. Module 5 compares the Gaussian prediction with user-supplied, documented field measurements from published case studies.</p></section>
 </main>
 <footer>Tunnel Calculation Pro | Scientific Research and Engineering</footer>
 
@@ -539,7 +612,115 @@ function resetNumericalComparison(){
  $("cmpResults").style.display="none";hideError("cmpError");
 }
 
+
+// MODULE 5 – Published field case-study validation
+function parseFieldProfile(raw){
+ const lines=raw.replace(/\r/g,"").split("\n").map(v=>v.trim()).filter(Boolean);
+ if(!lines.length) return [];
+ const first=lines[0];
+ let delimiter=";";
+ if(first.includes("\t")) delimiter="\t";
+ else if(first.includes(";") ) delimiter=";";
+ else delimiter=",";
+ const rows=[];
+ for(let idx=0;idx<lines.length;idx++){
+  const parts=lines[idx].split(delimiter).map(v=>v.trim().replace(/^['"]|['"]$/g,""));
+  if(parts.length<2) continue;
+  const parseNum=v=>{
+   if(v==="") return NaN;
+   // Decimal commas are supported when the selected delimiter is not a comma.
+   return Number(delimiter===","?v:v.replace(",","."));
+  };
+  const x=parseNum(parts[0]), settlement=parseNum(parts[1]);
+  if(!Number.isFinite(x)||!Number.isFinite(settlement)){
+   if(idx===0 && /(x|distance|settlement)/i.test(lines[idx])) continue;
+   throw new Error("Invalid data on line "+(idx+1)+". Check the delimiter and numeric values.");
+  }
+  rows.push({x,settlement});
+ }
+ return rows;
+}
+
+$("caseFile").addEventListener("change",function(){
+ const file=this.files && this.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{$("caseManual").value=String(reader.result||"");hideError("caseError");};
+ reader.onerror=()=>showError("caseError","The selected field-data file could not be read.");
+ reader.readAsText(file);
+});
+
+function drawFieldValidationChart(rows){
+ const svg=$("caseChart"),W=760,H=390,L=82,R=25,T=34,B=66,pw=W-L-R,ph=H-T-B;
+ const xs=rows.map(r=>r.x),ys=rows.flatMap(r=>[r.field,r.predicted]);
+ let xmin=Math.min(...xs),xmax=Math.max(...xs); if(xmin===xmax){xmin-=1;xmax+=1;}
+ const maxAbs=Math.max(...ys.map(Math.abs),0.1)*1.18;
+ const ymin=-maxAbs,ymax=0;
+ const X=x=>L+(x-xmin)/(xmax-xmin)*pw, Y=y=>T+(ymax-y)/(ymax-ymin)*ph;
+ let out="";
+ for(let k=0;k<=4;k++){
+  const v=ymin+(ymax-ymin)*k/4,yy=Y(v);
+  out+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#e2e8ef"/>`;
+  out+=`<text x="${L-10}" y="${yy+4}" text-anchor="end" font-size="12" fill="#526477">${v.toFixed(1)}</text>`;
+ }
+ out+=`<line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#263445" stroke-width="1.4"/>`;
+ out+=`<line x1="${L}" y1="${Y(0)}" x2="${W-R}" y2="${Y(0)}" stroke="#263445" stroke-width="1.4"/>`;
+ for(let k=0;k<=6;k++){const x=xmin+(xmax-xmin)*k/6;out+=`<text x="${X(x)}" y="${H-B+22}" text-anchor="middle" font-size="12" fill="#526477">${x.toFixed(1)}</text>`;}
+ const ordered=[...rows].sort((a,b)=>a.x-b.x);
+ const line=ordered.map(r=>`${X(r.x).toFixed(2)},${Y(r.predicted).toFixed(2)}`).join(" ");
+ out+=`<polyline points="${line}" fill="none" stroke="#17618a" stroke-width="2.8" stroke-linejoin="round"/>`;
+ ordered.forEach(r=>{out+=`<circle cx="${X(r.x)}" cy="${Y(r.field)}" r="5" fill="#d17b29" stroke="#fff" stroke-width="1.2"/>`;});
+ out+=`<text x="${W/2}" y="${H-12}" text-anchor="middle" font-size="14" fill="#263445">Transverse distance from tunnel axis, x (m)</text>`;
+ out+=`<text x="19" y="${H/2}" transform="rotate(-90 19 ${H/2})" text-anchor="middle" font-size="13" fill="#263445">Settlement (mm)</text>`;
+ out+=`<text x="${W-R-4}" y="${T-12}" text-anchor="end" font-size="11" fill="#718096">Zero settlement at ground level</text>`;
+ svg.innerHTML=out;
+ $("caseLegend").innerHTML='<span><i class="swatch" style="background:#17618a"></i>Gaussian prediction</span><span><i class="swatch" style="background:#d17b29;height:9px;width:9px;border-radius:50%"></i>Published field measurements</span>';
+}
+
+function escapeCaseHTML(value){
+ return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+
+function runCaseValidation(){
+ hideError("caseError");$("caseResults").style.display="none";
+ try{
+  const name=$("caseName").value.trim(),reference=$("caseReference").value.trim();
+  if(!name)throw new Error("Please enter the case-study name.");
+  if(!reference)throw new Error("Please enter a traceable publication reference, DOI or stable URL.");
+  const D=readPositive("caseD","D"),H=readPositive("caseH","H"),VL=readPositive("caseVL","V_L",true),K=readPositive("caseK","K");
+  if(VL>=100)throw new Error("Volume loss must be lower than 100%.");
+  let raw=parseFieldProfile($("caseManual").value);
+  if(raw.length<3)throw new Error("At least three valid field-measurement rows are required.");
+  const seen=new Set();
+  raw.forEach(r=>{if(seen.has(r.x))throw new Error("Duplicate transverse coordinate x = "+r.x+" m.");seen.add(r.x);});
+  const sign=Number($("caseSign").value),i=K*H,Vs=(VL/100)*Math.PI*D*D/4,Smax=Vs/(Math.sqrt(2*Math.PI)*i);
+  const rows=raw.map(r=>{
+   const field=r.settlement*sign;
+   const predicted=-Smax*Math.exp(-(r.x*r.x)/(2*i*i))*1000;
+   return {x:r.x,field,predicted,error:predicted-field};
+  }).sort((a,b)=>a.x-b.x);
+  const m=metricSet(rows.map(r=>r.field),rows.map(r=>r.predicted));
+  metricCards("caseMetrics",m);
+  drawFieldValidationChart(rows);
+  const r2=m.r2===null?"not defined (zero variance in field data)":fmt(m.r2,4);
+  const authors=escapeCaseHTML($("caseAuthors").value.trim()),year=escapeCaseHTML($("caseYear").value.trim()),location=escapeCaseHTML($("caseLocation").value.trim());
+  const safeName=escapeCaseHTML(name),safeReference=escapeCaseHTML(reference),safeSource=escapeCaseHTML($("caseDataSource").value);
+  const stage=escapeCaseHTML($("caseStage").value.trim()),quality=escapeCaseHTML($("caseDataQuality").value.trim());
+  $("caseSummary").innerHTML=`<strong>${safeName}</strong><br>${[location,authors,year].filter(Boolean).join(" · ")}<br><strong>Reference:</strong> ${safeReference}<br><strong>Data origin:</strong> ${safeSource}${stage?" · <strong>Stage:</strong> "+stage:""}${quality?"<br><strong>Data note:</strong> "+quality:""}<br><strong>Parameters used:</strong> D = ${fmt(D,3)} m; H = ${fmt(H,3)} m; V<sub>L</sub> = ${fmt(VL,3)}%; K = ${fmt(K,3)}; i = ${fmt(i,3)} m; S<sub>max</sub> = ${fmt(-Smax*1000,3)} mm.<br><strong>R²:</strong> ${r2}.`;
+  $("caseTable").querySelector("tbody").innerHTML=rows.map(r=>`<tr><td style="padding:8px;text-align:right;border-bottom:1px solid #e1e7ed">${fmt(r.x,3)}</td><td style="padding:8px;text-align:right;border-bottom:1px solid #e1e7ed">${fmt(r.field,3)}</td><td style="padding:8px;text-align:right;border-bottom:1px solid #e1e7ed">${fmt(r.predicted,3)}</td><td style="padding:8px;text-align:right;border-bottom:1px solid #e1e7ed">${fmt(r.error,3)}</td></tr>`).join("");
+  $("caseResults").style.display="block";
+ }catch(e){showError("caseError",e.message);}
+}
+
+function resetCaseValidation(){
+ ["caseName","caseLocation","caseAuthors","caseYear","caseReference","caseStage","caseDataQuality","caseManual"].forEach(id=>$(id).value="");
+ $("caseD").value=5;$("caseH").value=10;$("caseVL").value=1;$("caseK").value=.5;
+ $("caseSign").value="1";$("caseDataSource").selectedIndex=0;$("caseFile").value="";
+ $("caseResults").style.display="none";hideError("caseError");
+}
+
 </script>
 </body>
 </html>
+
 
